@@ -1,0 +1,252 @@
+.mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dialog {
+  width: 600rpx;
+  background: white;
+  border-radius: 24rpx;
+  padding: 40rpx 30rpx 30rpx;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  width: 50rpx;
+  height: 50rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  color: #999;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  text-align: center;
+  margin-bottom: 15rpx;
+}
+
+.subtitle {
+  font-size: 24rpx;
+  color: #999;
+  text-align: center;
+  margin-bottom: 40rpx;
+}
+
+.form-item {
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 30rpx 25rpx;
+  margin-bottom: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+.value {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.avatar-preview {
+  width: 50rpx;
+  height: 50rpx;
+  border-radius: 25rpx;
+}
+
+.text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.placeholder {
+  font-size: 28rpx;
+  color: #999;
+}
+
+.arrow {
+  font-size: 32rpx;
+  color: #ccc;
+}
+
+.form-item-btn {
+  width: 100%;
+  background: #f8f8f8;
+  border-radius: 12rpx;
+  padding: 0;
+  margin-bottom: 20rpx;
+  border: none;
+  text-align: left;
+}
+
+.form-item-btn::after {
+  border: none;
+}
+
+.form-item-content {
+  padding: 30rpx 25rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.login-btn {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  background: linear-gradient(135deg, #ffce50 0%, #ffb300 100%);
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  color: white;
+  font-weight: bold;
+  margin-top: 20rpx;
+  border: none;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+/* 头像选择弹窗 */
+.action-sheet {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.action-sheet-content {
+  width: 100%;
+  background: white;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 20rpx;
+}
+
+.action-item {
+  height: 100rpx;
+  line-height: 100rpx;
+  text-align: center;
+  font-size: 32rpx;
+  color: #333;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.action-item-btn {
+  width: 100%;
+  height: 100rpx;
+  line-height: 100rpx;
+  text-align: center;
+  font-size: 32rpx;
+  color: #333;
+  border-bottom: 1rpx solid #f0f0f0;
+  background: white;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.action-item-btn::after {
+  border: none;
+}
+
+.action-item.cancel {
+  border-bottom: none;
+  color: #999;
+  margin-top: 15rpx;
+  border-top: 15rpx solid #f5f5f5;
+}
+
+/* 昵称输入弹窗 */
+.input-dialog {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+  display: flex;
+  align-items: flex-end;
+}
+
+.input-dialog-content {
+  width: 100%;
+  background: white;
+  border-radius: 24rpx 24rpx 0 0;
+  padding: 40rpx 30rpx 30rpx;
+}
+
+.nickname-input {
+  width: 100%;
+  height: 88rpx;
+  background: #f8f8f8;
+  border-radius: 16rpx;
+  padding: 0 30rpx;
+  font-size: 30rpx;
+  box-sizing: border-box;
+  margin-bottom: 30rpx;
+  border: 2rpx solid transparent;
+  transition: all 0.3s;
+}
+
+.nickname-input:focus {
+  background: white;
+  border-color: #ffce50;
+}
+
+.input-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.input-btn {
+  flex: 1;
+  height: 88rpx;
+  line-height: 88rpx;
+  border-radius: 44rpx;
+  font-size: 30rpx;
+  border: none;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.input-btn::after {
+  border: none;
+}
+
+.cancel-btn {
+  background: #f5f5f5;
+  color: #999;
+}
+
+.confirm-btn {
+  background: linear-gradient(135deg, #ffce50 0%, #ffb300 100%);
+  color: white;
+  box-shadow: 0 4rpx 12rpx rgba(255, 206, 80, 0.3);
+}

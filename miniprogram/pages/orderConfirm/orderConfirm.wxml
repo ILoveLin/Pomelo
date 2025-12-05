@@ -1,0 +1,87 @@
+<view class="container">
+  <view class="order-form">
+    <!-- 订单信息摘要 -->
+    <view class="order-summary">
+      <view class="summary-title">订单信息</view>
+      <view class="summary-item">
+        <text class="summary-label">规格：</text>
+        <text class="summary-value">{{orderData.specLabel}}</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">数量：</text>
+        <text class="summary-value">{{orderData.quantity}}袋</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">预估重量：</text>
+        <text class="summary-value">{{orderData.estimateWeight}}斤</text>
+      </view>
+      <view class="summary-item">
+        <text class="summary-label">柚子金额：</text>
+        <text class="summary-value">¥{{orderData.estimatePrice}}</text>
+      </view>
+      <view class="summary-item" wx:if="{{shippingFee > 0}}">
+        <text class="summary-label">快递费：</text>
+        <text class="summary-value">¥{{shippingFee}}</text>
+      </view>
+      <view class="summary-divider" wx:if="{{shippingFee > 0}}"></view>
+      <view class="summary-item summary-total" wx:if="{{shippingFee > 0}}">
+        <text class="summary-label">预估总金额：</text>
+        <text class="summary-value price">¥{{totalPrice}}</text>
+      </view>
+    </view>
+
+    <!-- 收货信息 -->
+    <view class="form-section">
+      <view class="section-title">收货信息</view>
+      
+      <view class="form-item">
+        <view class="label">收货地址 *</view>
+        <view class="address-selector" bindtap="selectAddress">
+          <text class="{{address ? 'address-text' : 'address-placeholder'}}">{{address || '点击选择收货地址'}}</text>
+          <text class="arrow">›</text>
+        </view>
+      </view>
+
+      <view class="form-item">
+        <view class="label">邮寄人姓名 *</view>
+        <input class="input" placeholder="请输入邮寄人姓名" value="{{sender}}" bindinput="onSenderInput"/>
+      </view>
+
+      <view class="form-item">
+        <view class="label">邮寄人电话 *</view>
+        <input class="input" type="number" placeholder="请输入邮寄人电话" value="{{senderPhone}}" bindinput="onSenderPhoneInput" maxlength="11"/>
+      </view>
+
+      <view class="form-item">
+        <view class="label">微信联系人 *</view>
+        <input class="input" placeholder="请输入或选择联系人" value="{{wechatContact}}" bindinput="onWechatContactInput"/>
+        <view class="tag-list">
+          <view 
+            class="tag-item {{wechatContact === '子琪' ? 'active' : ''}}" 
+            bindtap="selectWechatContact" 
+            data-contact="子琪"
+          >
+            子琪
+          </view>
+          <view 
+            class="tag-item {{wechatContact === '童童' ? 'active' : ''}}" 
+            bindtap="selectWechatContact" 
+            data-contact="童童"
+          >
+            童童
+          </view>
+          <view 
+            class="tag-item {{wechatContact === '通通' ? 'active' : ''}}" 
+            bindtap="selectWechatContact" 
+            data-contact="通通"
+          >
+            通通
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" bindtap="onSubmit">确认提交</button>
+  </view>
+</view>

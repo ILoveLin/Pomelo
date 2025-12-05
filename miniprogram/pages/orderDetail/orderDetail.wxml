@@ -1,0 +1,175 @@
+<view class="container">
+  <!-- 订单状态提示 -->
+  <view class="status-banner status-{{order.status}}" wx:if="{{order}}">
+    <text class="status-text">{{order.statusText}}</text>
+    <text class="status-tip" wx:if="{{order.status === 'unpaid'}}">
+      请在 <text class="countdown-time">{{countdownText}}</text> 内完成支付
+    </text>
+  </view>
+
+  <view class="detail-card" wx:if="{{order}}">
+    <view class="card-title">订单信息</view>
+    
+    <view class="info-row">
+      <text class="label">订单号：</text>
+      <text class="value">{{order.orderNo}}</text>
+    </view>
+    
+    <view class="info-row">
+      <text class="label">订单状态：</text>
+      <text class="value status-{{order.status}}">{{order.statusText}}</text>
+    </view>
+    
+    <view class="info-row">
+      <text class="label">规格：</text>
+      <text class="value">{{order.spec}}个装 × {{order.quantity}}袋</text>
+    </view>
+    
+    <view class="info-row">
+      <text class="label">预估重量：</text>
+      <text class="value">{{order.estimateWeight}}斤</text>
+    </view>
+    
+    <view class="info-row">
+      <text class="label">柚子金额：</text>
+      <text class="value">¥{{order.estimatePrice}}</text>
+    </view>
+    
+    <view class="info-row" wx:if="{{order.shippingFee}}">
+      <text class="label">快递费：</text>
+      <text class="value">¥{{order.shippingFee}}</text>
+    </view>
+    
+    <view class="info-row">
+      <text class="label">订单总额：</text>
+      <text class="value price">¥{{order.totalPrice}}</text>
+    </view>
+  </view>
+
+  <view class="detail-card" wx:if="{{order}}">
+    <view class="card-title">收货信息</view>
+    
+    <view class="info-row">
+      <text class="label">收货地址：</text>
+      <text class="value">{{order.address}}</text>
+    </view>
+    
+    <view class="info-row" wx:if="{{order.receiverName}}">
+      <text class="label">收件人：</text>
+      <text class="value">{{order.receiverName}}</text>
+    </view>
+    
+    <view class="info-row" wx:if="{{order.receiverPhone}}">
+      <text class="label">联系方式：</text>
+      <text class="value">{{order.receiverPhone}}</text>
+    </view>
+    
+    <view class="info-row" wx:if="{{order.sender}}">
+      <text class="label">邮寄人：</text>
+      <text class="value">{{order.sender}}</text>
+    </view>
+    
+    <view class="info-row" wx:if="{{order.senderPhone}}">
+      <text class="label">邮寄人电话：</text>
+      <text class="value">{{order.senderPhone}}</text>
+    </view>
+    
+    <view class="info-row">
+      <text class="label">微信联系人：</text>
+      <text class="value">{{order.wechatContact || '空'}}</text>
+    </view>
+  </view>
+
+  <!-- 管理员操作区 -->
+  <block wx:if="{{isAdmin && order.status !== 'unaudited'}}">
+    <view class="detail-card">
+      <view class="card-title">称重信息</view>
+      
+      <view class="form-item">
+        <text class="label">实际重量（斤）</text>
+        <input class="input" type="digit" placeholder="请输入实际重量" value="{{actualWeight}}" bindinput="onWeightInput"/>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">总价（元）</text>
+        <input class="input" type="digit" placeholder="请输入总价" value="{{totalPrice}}" bindinput="onPriceInput"/>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">快递费（元）</text>
+        <input class="input" type="digit" placeholder="请输入快递费" value="{{shippingFee}}" bindinput="onShippingFeeInput"/>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">称重图片</text>
+        <view class="image-upload" bindtap="chooseWeightImage">
+          <image wx:if="{{weightImage}}" class="upload-image" src="{{weightImage}}" mode="aspectFill"/>
+          <view wx:else class="upload-placeholder">点击上传</view>
+        </view>
+      </view>
+      
+      <button class="btn-save" bindtap="saveWeight">保存称重信息</button>
+    </view>
+
+    <view class="detail-card" wx:if="{{order.status === 'pending'}}">
+      <view class="card-title">发货信息</view>
+      
+      <view class="form-item">
+        <text class="label">快递公司</text>
+        <input class="input" placeholder="请输入快递公司" value="{{expressCompany}}" bindinput="onExpressCompanyInput"/>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">快递单号</text>
+        <view class="input-with-scan">
+          <input class="input" placeholder="请输入快递单号" value="{{expressNo}}" bindinput="onExpressNoInput"/>
+          <button class="btn-scan" bindtap="scanExpressCode">扫码</button>
+        </view>
+      </view>
+      
+      <view class="form-item">
+        <text class="label">快递单图片</text>
+        <view class="image-upload" bindtap="chooseExpressImage">
+          <image wx:if="{{expressImage}}" class="upload-image" src="{{expressImage}}" mode="aspectFill"/>
+          <view wx:else class="upload-placeholder">点击上传（可自动识别）</view>
+        </view>
+      </view>
+      
+      <button class="btn-submit" bindtap="submitShipping">提交发货</button>
+    </view>
+  </block>
+
+  <!-- 用户查看发货信息 -->
+  <view class="detail-card" wx:if="{{!isAdmin && order.expressNo}}">
+    <view class="card-title">物流信息</view>
+    
+    <view class="info-row">
+      <text class="label">快递公司：</text>
+      <text class="value">{{order.expressCompany}}</text>
+    </view>
+    
+    <view class="info-row">
+      <text class="label">快递单号：</text>
+      <text class="value">{{order.expressNo}}</text>
+    </view>
+    
+    <view class="info-row" wx:if="{{order.actualWeight}}">
+      <text class="label">实际重量：</text>
+      <text class="value">{{order.actualWeight}}斤</text>
+    </view>
+    
+    <view class="info-row" wx:if="{{order.totalPrice}}">
+      <text class="label">总价：</text>
+      <text class="value price">¥{{order.totalPrice}}</text>
+    </view>
+  </view>
+
+  <!-- 底部操作按钮 -->
+  <view class="bottom-actions" wx:if="{{!isAdmin && order}}">
+    <!-- 待支付状态 -->
+    <block wx:if="{{order.status === 'unpaid'}}">
+      <button class="action-btn cancel-btn" bindtap="cancelOrder">取消订单</button>
+      <button class="action-btn pay-btn" bindtap="payOrder">立即支付</button>
+    </block>
+  </view>
+</view>

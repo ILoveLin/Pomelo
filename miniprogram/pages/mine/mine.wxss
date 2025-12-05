@@ -1,0 +1,272 @@
+.container {
+  min-height: 100vh;
+}
+
+.user-info {
+  background: linear-gradient(135deg, #ffce50 0%, #ffb300 100%);
+  padding: 60rpx 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 30rpx;
+  width: 100%;
+}
+
+.avatar-container {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.avatar-container::before {
+  content: '';
+  position: absolute;
+  top: -8rpx;
+  left: -8rpx;
+  right: -8rpx;
+  bottom: -8rpx;
+  border: 4rpx solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 60rpx;
+  border: 6rpx solid white;
+  display: block;
+}
+
+.user-details {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  min-width: 0;
+}
+
+.user-name {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.role-badge {
+  padding: 8rpx 20rpx;
+  background: #fff8e1;
+  color: #ffce50;
+  font-size: 24rpx;
+  border-radius: 30rpx;
+  border: 1rpx solid #ffce50;
+  align-self: flex-start;
+}
+
+.login-btn {
+  width: 140rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  background: white;
+  color: #ffb300;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  border: none;
+  flex-shrink: 0;
+  padding: 0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  font-weight: 500;
+}
+
+.login-btn::after {
+  border: none;
+}
+
+.logout-btn {
+  width: 140rpx;
+  height: 60rpx;
+  line-height: 60rpx;
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  border-radius: 30rpx;
+  font-size: 26rpx;
+  border: none;
+  flex-shrink: 0;
+  padding: 0;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.logout-btn::after {
+  border: none;
+}
+
+.avatar-wrapper {
+  padding: 0;
+  background: none;
+  border: none;
+  line-height: 1;
+  margin: 0;
+}
+
+.avatar-wrapper::after {
+  border: none;
+}
+
+.nickname-input {
+  width: 400rpx;
+  height: 70rpx;
+  line-height: 70rpx;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 35rpx;
+  color: white;
+  margin-top: 20rpx;
+  font-size: 28rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+}
+
+.nickname-input::-webkit-input-placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.tip {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 15rpx;
+  text-align: center;
+}
+
+
+
+.admin-badge-btn {
+  margin-top: 15rpx;
+  padding: 8rpx 20rpx;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  color: white;
+  border: 1rpx solid rgba(255, 255, 255, 0.5);
+  line-height: 1;
+  height: auto;
+}
+
+.menu-section {
+  background: white;
+  margin: 20rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+  padding: 24rpx 30rpx 12rpx;
+}
+
+.revenue-card {
+  margin: 20rpx 30rpx;
+  padding: 30rpx;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.revenue-label {
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.revenue-amount {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: white;
+}
+
+.test-actions {
+  padding: 0 30rpx 20rpx;
+}
+
+.test-btn {
+  width: 100%;
+  height: 80rpx;
+  line-height: 80rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  border: none;
+  margin-bottom: 15rpx;
+}
+
+.test-btn::after {
+  border: none;
+}
+
+.test-btn.danger {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.3);
+}
+
+.test-btn.warning {
+  background: linear-gradient(135deg, #ffa726 0%, #fb8c00 100%);
+  color: white;
+  box-shadow: 0 4rpx 12rpx rgba(255, 167, 38, 0.3);
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.item-left {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+}
+
+.item-icon {
+  font-size: 44rpx;
+}
+
+.item-text {
+  font-size: 30rpx;
+  color: #333;
+}
+
+.item-right {
+  display: flex;
+  align-items: center;
+  gap: 15rpx;
+}
+
+.item-badge {
+  background: #ff4444;
+  color: white;
+  font-size: 22rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 20rpx;
+  min-width: 36rpx;
+  text-align: center;
+}
+
+.item-arrow {
+  font-size: 40rpx;
+  color: #ccc;
+}
+
+.list-item-hover {
+  background-color: #e8e8e8;
+}

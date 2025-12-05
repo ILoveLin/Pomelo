@@ -1,0 +1,142 @@
+<view class="container">
+  <!-- 地址输入框 -->
+  <view class="address-input-section">
+    <view class="input-tip">
+      <text>支持多地址同时识别，地址与地址之间</text>
+      <text class="highlight">请至少空一行</text>
+    </view>
+    <view class="address-input-wrapper">
+      <textarea 
+        class="address-input" 
+        placeholder="例如：林子琪 13589891688 江西省上饶市信州区XX小区XX栋XXXX号" 
+        value="{{addressText}}" 
+        bindinput="onAddressTextInput"
+        auto-height
+        maxlength="1000"
+      />
+      <view class="clear-btn" wx:if="{{addressText}}" bindtap="clearAddressText">
+        <text>✕</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 点击识别按钮 -->
+  <view class="recognize-btn" bindtap="recognizeAddress">
+    点击识别
+  </view>
+
+  <!-- 地址表单列表 -->
+  <view class="address-forms">
+    <view class="address-form" wx:for="{{addresses}}" wx:key="index">
+      <!-- 地址标签 -->
+      <view class="form-header">
+        <text class="form-label">地址{{index + 1}}</text>
+        <view class="delete-btn" bindtap="deleteForm" data-index="{{index}}" wx:if="{{addresses.length > 1}}">
+          <text>✕</text>
+        </view>
+      </view>
+
+      <!-- 收件姓名 -->
+      <view class="form-item">
+        <text class="label">收件姓名</text>
+        <input class="input" placeholder="请输入" value="{{item.name}}" bindinput="onNameInput" data-index="{{index}}"/>
+      </view>
+
+      <!-- 收件电话 -->
+      <view class="form-item">
+        <text class="label">收件电话</text>
+        <input class="input" type="number" placeholder="请输入" value="{{item.phone}}" bindinput="onPhoneInput" data-index="{{index}}"/>
+      </view>
+
+      <!-- 省市区 -->
+      <view class="form-item">
+        <text class="label">省市区</text>
+        <picker mode="region" bindchange="onRegionChange" data-index="{{index}}" value="{{item.regionArray}}">
+          <view class="region-picker-box">
+            <text class="{{item.region ? 'value' : 'placeholder'}}">{{item.region || '请选择'}}</text>
+            <text class="arrow-icon">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <!-- 详细地址 -->
+      <view class="form-item detail-item">
+        <text class="label">详细地址</text>
+        <view class="detail-input-wrapper">
+          <textarea 
+            class="detail-textarea" 
+            placeholder="请输入，120字内" 
+            maxlength="120" 
+            value="{{item.detail}}" 
+            bindinput="onDetailInput" 
+            data-index="{{index}}"
+            show-confirm-bar="{{false}}"
+          />
+          <view class="location-btn" bindtap="chooseLocation" data-index="{{index}}">
+            <text class="location-icon">📍</text>
+            <text>定位</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 地址标签 -->
+      <view class="form-item">
+        <text class="label">地址标签</text>
+        <input class="input" placeholder="请输入或选择标签" value="{{item.tag}}" bindinput="onTagInput" data-index="{{index}}"/>
+        <view class="tag-list">
+          <view 
+            class="tag-item {{item.tag === '家' ? 'active' : ''}}" 
+            bindtap="selectTag" 
+            data-index="{{index}}" 
+            data-tag="家"
+          >
+            家
+          </view>
+          <view 
+            class="tag-item {{item.tag === '公司' ? 'active' : ''}}" 
+            bindtap="selectTag" 
+            data-index="{{index}}" 
+            data-tag="公司"
+          >
+            公司
+          </view>
+          <view 
+            class="tag-item {{item.tag === '客户' ? 'active' : ''}}" 
+            bindtap="selectTag" 
+            data-index="{{index}}" 
+            data-tag="客户"
+          >
+            客户
+          </view>
+          <view 
+            class="tag-item {{item.tag === '朋友' ? 'active' : ''}}" 
+            bindtap="selectTag" 
+            data-index="{{index}}" 
+            data-tag="朋友"
+          >
+            朋友
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加地址按钮 -->
+  <view class="add-address-btn" bindtap="addAddressForm">
+    <text class="add-icon">+</text>
+    <text>添加地址</text>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="bottom-tip">
+    <text class="tip-icon">ⓘ</text>
+    <text>自动识别仅用于辅助填写，非100%准确，请仔细核对</text>
+  </view>
+
+  <!-- 保存按钮 -->
+  <view class="save-btn" bindtap="saveAddress">
+    保存
+  </view>
+</view>
+
+

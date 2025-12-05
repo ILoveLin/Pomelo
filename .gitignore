@@ -1,0 +1,33 @@
+# 微信小程序
+miniprogram_npm/
+node_modules/
+
+# 云函数
+cloudfunctions/**/node_modules/
+
+# 开发工具
+.DS_Store
+Thumbs.db
+
+# 日志
+*.log
+npm-debug.log*
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 临时文件
+*.tmp
+.cache/
+
+# 私密配置
+private.key
+*.pem
+
+# 构建产物
+dist/
+build/

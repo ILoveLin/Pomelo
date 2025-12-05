@@ -1,0 +1,10 @@
+<picker 
+  wx:if="{{show}}"
+  mode="region" 
+  bindchange="onRegionChange" 
+  bindcancel="onRegionCancel"
+  value="{{regionValue}}"
+  custom-item="{{customItem}}"
+>
+  <view class="picker-trigger"></view>
+</picker>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "新增快递地址",
+  "backgroundColor": "#f5f5f5",
+  "usingComponents": {
+    "region-picker": "/components/region-picker/region-picker"
+  }
+}

@@ -1,0 +1,66 @@
+<view class="container">
+  <view class="tabs">
+    <view class="tab {{activeTab === 'pending' ? 'active' : ''}}" bindtap="switchTab" data-tab="pending">
+      待发货
+    </view>
+    <view class="tab {{activeTab === 'shipped' ? 'active' : ''}}" bindtap="switchTab" data-tab="shipped">
+      已发货
+    </view>
+    <view class="tab {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">
+      全部
+    </view>
+  </view>
+
+  <view class="order-list">
+    <view class="order-item" wx:for="{{orders}}" wx:key="_id">
+      <view class="order-header">
+        <view class="order-no">订单号：{{item.orderNo}}</view>
+        <view class="user-info">{{item.userName}}</view>
+      </view>
+      
+      <view class="order-content">
+        <view class="order-info">
+          <text class="label">规格：</text>
+          <text>{{item.spec}}个装 × {{item.quantity}}袋</text>
+        </view>
+        <view class="order-info">
+          <text class="label">预估：</text>
+          <text>{{item.estimateWeight}}斤 / ¥{{item.estimatePrice}}</text>
+        </view>
+        <view class="order-info">
+          <text class="label">地址：</text>
+          <text>{{item.address}}</text>
+        </view>
+        <view class="order-info" wx:if="{{item.receiverName || item.receiverPhone}}">
+          <text class="label">收件人：</text>
+          <text>{{item.receiverName}} {{item.receiverPhone}}</text>
+        </view>
+        <view class="order-info" wx:if="{{item.sender}}">
+          <text class="label">邮寄人：</text>
+          <text>{{item.sender}}</text>
+        </view>
+        <view class="order-info" wx:if="{{item.senderPhone}}">
+          <text class="label">邮寄人电话：</text>
+          <text>{{item.senderPhone}}</text>
+        </view>
+        <view class="order-info">
+          <text class="label">微信联系人：</text>
+          <text>{{item.wechatContact || '空'}}</text>
+        </view>
+
+      </view>
+
+      <view class="order-actions">
+        <view class="order-status">{{item.statusText}}</view>
+        <button class="btn-detail" hover-class="btn-detail-hover" hover-start-time="0" hover-stay-time="100" bindtap="handleOrder" data-id="{{item._id}}" data-action="detail">
+          查看详情
+        </button>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{orders.length === 0}}">
+      <text>暂无订单</text>
+    </view>
+  </view>
+
+</view>

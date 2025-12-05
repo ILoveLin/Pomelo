@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="order-list">
+    <view class="order-item" hover-class="order-item-hover" hover-start-time="0" hover-stay-time="100" wx:for="{{orders}}" wx:key="_id" bindtap="viewDetail" data-id="{{item._id}}">
+      <view class="order-header">
+        <view class="order-no">订单号：{{item.orderNo}}</view>
+        <view class="order-status {{item.status}}">{{item.statusText}}</view>
+      </view>
+      
+      <view class="order-content">
+        <view class="order-info">
+          <text class="label">规格：</text>
+          <text>{{item.spec}}个装 × {{item.quantity}}袋</text>
+        </view>
+        <view class="order-info">
+          <text class="label">收件人：</text>
+          <text>{{item.receiver}} {{item.receiverPhone}}</text>
+        </view>
+        <view class="order-info">
+          <text class="label">地址：</text>
+          <text>{{item.address}}</text>
+        </view>
+        <view class="order-info" wx:if="{{item.actualWeight}}">
+          <text class="label">实际重量：</text>
+          <text>{{item.actualWeight}}斤</text>
+        </view>
+        <view class="order-info" wx:if="{{item.totalPrice}}">
+          <text class="label">总价：</text>
+          <text class="price">¥{{item.totalPrice}}</text>
+        </view>
+        <view class="order-info" wx:if="{{item.expressNo}}">
+          <text class="label">快递单号：</text>
+          <text>{{item.expressCompany}} {{item.expressNo}}</text>
+        </view>
+      </view>
+      
+      <view class="order-footer">
+        <text class="order-time">{{item.createTime}}</text>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{orders.length === 0 && !loading}}">
+      <text>暂无订单</text>
+    </view>
+    
+    <!-- 加载提示 -->
+    <view class="loading-tip" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+    
+    <view class="no-more-tip" wx:if="{{!hasMore && orders.length > 0}}">
+      <text>没有更多了</text>
+    </view>
+  </view>
+</view>

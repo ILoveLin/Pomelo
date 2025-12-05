@@ -1,0 +1,87 @@
+<view class="container">
+  <!-- Loading动画 -->
+  <view class="loading-container" wx:if="{{loading}}">
+    <view class="wave-text">
+      <text class="wave-char">马</text>
+      <text class="wave-char">家</text>
+      <text class="wave-char">柚</text>
+    </view>
+  </view>
+
+  <!-- 内容区域 -->
+  <view wx:else>
+    <!-- 新增地址按钮 -->
+    <view class="add-btn" hover-class="add-btn-hover" hover-start-time="0" hover-stay-time="100" bindtap="addAddress">
+      <text class="add-icon">+</text>
+      <text class="add-text">新增地址</text>
+    </view>
+
+    <!-- 地址列表 -->
+    <view class="address-list" wx:if="{{addressList.length > 0}}">
+    <view class="address-item-wrapper" wx:for="{{addressList}}" wx:key="_id" wx:for-index="index">
+      <view class="slide-buttons">
+        <view class="slide-btn delete-btn" bindtap="deleteAddress" data-id="{{item._id}}">
+          删除
+        </view>
+      </view>
+      
+      <view 
+        class="address-item {{item.slideLeft ? 'slide-left' : ''}} {{fromOrder ? 'selectable' : ''}}" 
+        bindtouchstart="touchStart" 
+        bindtouchmove="touchMove" 
+        bindtouchend="touchEnd"
+      >
+        <!-- 从订单页面来的，可以选择 -->
+        <view class="address-content" bindtap="selectAddress" data-index="{{index}}" wx:if="{{fromOrder}}">
+          <view class="content-left">
+            <view class="address-header">
+              <text class="name">{{item.name}}</text>
+              <text class="phone">{{item.phone}}</text>
+              <view class="default-badge" wx:if="{{item.isDefault}}">默认</view>
+            </view>
+            <view class="address-detail">
+              <text class="region">{{item.province}} {{item.city}} {{item.district}}</text>
+              <text class="detail">{{item.detail}}</text>
+            </view>
+          </view>
+          <view class="content-right">
+            <view class="tag-badge tag-{{item.tagClass}}" wx:if="{{item.tag}}">{{item.tag}}</view>
+          </view>
+        </view>
+        
+        <!-- 正常管理地址 -->
+        <view class="address-content" wx:else>
+          <view class="content-left">
+            <view class="address-header">
+              <text class="name">{{item.name}}</text>
+              <text class="phone">{{item.phone}}</text>
+              <view class="default-badge" wx:if="{{item.isDefault}}">默认</view>
+            </view>
+            <view class="address-detail">
+              <text class="region">{{item.province}} {{item.city}} {{item.district}}</text>
+              <text class="detail">{{item.detail}}</text>
+            </view>
+          </view>
+          <view class="content-right">
+            <view class="tag-badge tag-{{item.tagClass}}" wx:if="{{item.tag}}">{{item.tag}}</view>
+            <view class="edit-icon" catchtap="editAddress" data-id="{{item._id}}">
+              <text>✎</text>
+            </view>
+          </view>
+        </view>
+        <view class="address-actions" wx:if="{{!fromOrder}}">
+          <view class="action-btn" hover-class="action-btn-hover" hover-start-time="0" hover-stay-time="100" catchtap="setDefault" data-id="{{item._id}}" wx:if="{{!item.isDefault}}">
+            设为默认
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+    <!-- 空状态 -->
+    <view class="empty" wx:if="{{addressList.length === 0}}">
+      <view class="empty-icon">📍</view>
+      <view class="empty-text">暂无数据</view>
+    </view>
+  </view>
+</view>

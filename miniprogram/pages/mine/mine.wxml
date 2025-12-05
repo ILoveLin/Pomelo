@@ -1,0 +1,153 @@
+<view class="container">
+  <!-- 用户信息 -->
+  <view class="user-info">
+    <!-- 未登录状态 -->
+    <block wx:if="{{!userInfo}}">
+      <view class="user-profile">
+        <view class="avatar-container">
+          <image class="avatar" src="https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0" mode="aspectFill"/>
+        </view>
+        <view class="user-details">
+          <view class="user-name">未登录</view>
+        </view>
+        <button class="login-btn" bindtap="onLogin">微信登录</button>
+      </view>
+    </block>
+    
+    <!-- 已登录但未设置头像昵称 -->
+    <block wx:if="{{userInfo && (!userInfo.nickName || userInfo.nickName === '微信用户')}}">
+      <view class="user-profile">
+        <view class="avatar-container">
+          <image class="avatar" src="{{userInfo.avatarUrl || 'https://mmbiz.qpic.cn/mmbiz/icTdbqWNOwNRna42FI242Lcia07jQodd2FJGIYQfG0LAJGFxM4FbnQP6yfMxBgJ0F3YRqJCJ1aPAK2dQagdusBZg/0'}}" mode="aspectFill"/>
+        </view>
+        <view class="user-details">
+          <view class="user-name">{{userInfo.nickName || '微信用户'}}</view>
+          <view class="role-badge" wx:if="{{isAdmin}}">管理员</view>
+        </view>
+        <button class="logout-btn" bindtap="onLogout">退出登录</button>
+      </view>
+    </block>
+    
+    <!-- 已完成设置 -->
+    <block wx:if="{{userInfo && userInfo.nickName && userInfo.nickName !== '微信用户'}}">
+      <view class="user-profile">
+        <view class="avatar-container">
+          <image class="avatar" src="{{userInfo.avatarUrl}}" mode="aspectFill"/>
+        </view>
+        <view class="user-details">
+          <view class="user-name">{{userInfo.nickName}}</view>
+          <view class="role-badge" wx:if="{{isAdmin}}">管理员</view>
+        </view>
+        <button class="logout-btn" bindtap="onLogout">退出登录</button>
+      </view>
+    </block>
+  </view>
+
+  <!-- 我的订单（用户和管理员都显示） -->
+  <view class="menu-section">
+    <view class="section-title">我的订单</view>
+    
+    <view class="list-item" hover-class="list-item-hover" bindtap="goToOrderList" data-status="unpaid" data-role="user">
+      <view class="item-left">
+        <view class="item-icon">💰</view>
+        <text class="item-text">待付款</text>
+      </view>
+      <view class="item-right">
+        <view class="item-badge" wx:if="{{unpaidCount > 0}}">{{unpaidCount}}</view>
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+    
+    <view class="list-item" hover-class="list-item-hover" bindtap="goToOrderList" data-status="pending" data-role="user">
+      <view class="item-left">
+        <view class="item-icon">📦</view>
+        <text class="item-text">待发货</text>
+      </view>
+      <view class="item-right">
+        <view class="item-badge" wx:if="{{pendingCount > 0}}">{{pendingCount}}</view>
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+    
+    <view class="list-item" hover-class="list-item-hover" bindtap="goToOrderList" data-status="shipped" data-role="user">
+      <view class="item-left">
+        <view class="item-icon">🚚</view>
+        <text class="item-text">待收货</text>
+      </view>
+      <view class="item-right">
+        <view class="item-badge" wx:if="{{shippedCount > 0}}">{{shippedCount}}</view>
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+    
+    <view class="list-item" hover-class="list-item-hover" bindtap="goToAddressList">
+      <view class="item-left">
+        <view class="item-icon">📍</view>
+        <text class="item-text">我的地址</text>
+      </view>
+      <view class="item-right">
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 管理员专属功能 -->
+  <view class="menu-section" wx:if="{{isAdmin}}">
+    <view class="section-title">管理员功能</view>
+    
+    <!-- 收款统计 -->
+    <view class="revenue-card">
+      <view class="revenue-label">已收款金额</view>
+      <view class="revenue-amount">¥{{totalRevenue}}</view>
+    </view>
+    
+    <!-- 测试按钮 -->
+    <view class="test-actions">
+      <button class="test-btn danger" bindtap="clearAllOrders">🗑️ 清空所有订单</button>
+      <button class="test-btn warning" bindtap="clearShippingOrders">📦 清空待发货/已发货</button>
+    </view>
+    
+    <view class="list-item" hover-class="list-item-hover" bindtap="goToOrderList" data-status="paid" data-role="admin">
+      <view class="item-left">
+        <view class="item-icon">✅</view>
+        <text class="item-text">已支付订单</text>
+      </view>
+      <view class="item-right">
+        <view class="item-badge" wx:if="{{paidCount > 0}}">{{paidCount}}</view>
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+    
+    <view class="list-item" hover-class="list-item-hover" bindtap="goToOrderList" data-status="unpaid" data-role="admin">
+      <view class="item-left">
+        <view class="item-icon">⏳</view>
+        <text class="item-text">待支付订单</text>
+      </view>
+      <view class="item-right">
+        <view class="item-badge" wx:if="{{adminUnpaidCount > 0}}">{{adminUnpaidCount}}</view>
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+    
+    <view class="list-item" hover-class="list-item-hover" bindtap="goToOrderList" data-status="cancelled" data-role="admin">
+      <view class="item-left">
+        <view class="item-icon">❌</view>
+        <text class="item-text">取消的订单</text>
+      </view>
+      <view class="item-right">
+        <view class="item-badge" wx:if="{{cancelledCount > 0}}">{{cancelledCount}}</view>
+        <text class="item-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 资料设置弹窗 -->
+  <profile-setup 
+    show="{{showProfileSetup}}" 
+    isAdmin="{{isAdmin}}"
+    bind:close="onCloseProfileSetup"
+    bind:avatarchange="onProfileAvatarChange"
+    bind:nicknamechange="onProfileNicknameChange"
+    bind:login="onConfirmLogin"
+  />
+</view>

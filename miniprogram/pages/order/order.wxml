@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="order-form">
+    <view class="form-title">柚子订购</view>
+
+    <!-- 商品信息卡片 -->
+    <view class="product-card">
+      <view class="product-image-placeholder">🍊</view>
+      <view class="product-info">
+        <view class="product-price">
+          <text class="price-symbol">¥</text>
+          <text class="price-num">{{estimatePrice}}</text>
+        </view>
+        <view class="selected-info">
+          <text>已选 {{selectedSpecLabel}}</text>
+          <view class="quantity-mini">
+            <text class="qty-btn" catchtap="onQuantityChange" data-type="minus">－</text>
+            <input class="qty-num" type="number" value="{{quantity}}" bindinput="onQuantityInput" bindblur="onQuantityBlur" />
+            <text class="qty-btn" catchtap="onQuantityChange" data-type="plus">＋</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 规格选择 -->
+    <view class="spec-section">
+      <view class="spec-title">单果规格</view>
+      <view class="spec-list">
+        <view 
+          class="spec-item {{item.value === selectedSpec ? 'active' : ''}}"
+          wx:for="{{specs}}"
+          wx:key="value"
+          bindtap="onSpecSelect"
+          data-value="{{item.value}}"
+        >
+          <text class="spec-label">{{item.label}}</text>
+          <view class="spec-right">
+            <view class="hot-tag" wx:if="{{item.hot}}">🔥热销</view>
+            <text class="spec-price">¥{{item.price}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 净重 -->
+    <view class="spec-section">
+      <view class="spec-title">净重</view>
+      <view class="weight-tip">重量误差区间在0.5斤</view>
+    </view>
+
+    <!-- 包装类型 -->
+    <view class="spec-section">
+      <view class="spec-title">包装类型</view>
+      <view class="package-tag">袋装</view>
+    </view>
+
+    <!-- 预估信息 -->
+    <view class="estimate-info">
+      <view class="estimate-row">
+        <text>预估重量：<text class="estimate-value">{{estimateWeight}}斤</text></text>
+        <text>预估金额：<text class="estimate-value price">¥{{estimatePrice}}</text></text>
+      </view>
+      <view class="estimate-note">*最终价格以实际称重为准（不含邮费）</view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <button class="submit-btn" bindtap="goToConfirm">提交订单</button>
+  </view>
+</view>
